@@ -1,4 +1,8 @@
+from decimal import Decimal
+
+from django.core.validators import MinValueValidator
 from django.db import models
+from django.urls import reverse
 
 
 class Category(models.Model):
@@ -19,7 +23,7 @@ class Product(models.Model):
     sku = models.CharField(max_length=64, unique=True)
     quantity = models.PositiveIntegerField(default=0)
     reorder_quantity = models.PositiveIntegerField(default=0)
-    price = models.DecimalField(decimal_places=2, max_digits=10)
+    price = models.DecimalField(decimal_places=2, max_digits=10, validators=[MinValueValidator(Decimal("0.00"))])
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -29,7 +33,12 @@ class Product(models.Model):
     
     @property
     def is_low_stock(self):
+        """Return True if quantity is at or below reorder_quantity."""
         return self.quantity <= self.reorder_quantity
+
+    def get_absolute_url(self):
+        """Return the detail page URL for this product (used after create/update)."""
+        return reverse("inventory:product_detail", kwargs={"pk": self.pk})
     
     def __str__(self):
         return self.name

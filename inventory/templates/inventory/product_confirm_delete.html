@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Spider IMS | Delete {{ product.name }}{% endblock title %}
+
+{% block content %}
+    <h1>Delete {{ product.name }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>You are about to delete:</p>
+        <p><strong>Product:</strong> {{ product.name }}</p>
+        <p><strong>SKU:</strong> {{ product.sku }}</p>
+        <p>Are you sure you want to continue? This action cannot be undone!</p>
+        <p>
+            <input type="submit" value="Delete"> |
+            <a href="{% url 'inventory:product_detail' product.pk %}">Cancel</a>
+        </p>
+    </form>
+{% endblock content %}

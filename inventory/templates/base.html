@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Spider IMS{% endblock title %}</title>
+</head>
+<body>
+    <header>
+        <a href="{% url 'inventory:product_list' %}">Spider IMS</a>
+        <nav>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="{% url 'inventory:product_list' %}">Inventory</a></li>
+                <li><a href="{% url 'admin:index' %}" target="_blank" rel="noopener noreferrer">Admin ↗</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock content %}
+    </main>
+    <footer>
+        <p>&copy; {% now "Y" %} Spider IMS. All rights reserved.</p>
+    </footer>
+</body>
+</html>
