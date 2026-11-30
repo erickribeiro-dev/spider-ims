@@ -3,18 +3,50 @@
 {% block title %}Spider IMS | Product List{% endblock title %}
 
 {% block content %}
-    <h1>Product List</h1>
-    <p><a href="{% url 'inventory:product_create' %}">Create product</a></p>
-    <table>
+    <h1>Products</h1>
+
+    <form method="get">
+        <input type="search" name="q" placeholder="Search by name or SKU..." value="{{ query }}">
+
+        <select name="stock">
+            <option value="">All stock levels</option>
+            <option value="low" {% if stock == "low" %}selected{% endif %}>Low stock</option>
+            <option value="normal" {% if stock == "normal" %}selected{% endif %}>In stock</option>
+        </select>
+
+        <select name="sort">
+            <option value="-created_at" {% if sort == "-created_at" or not sort %}selected{% endif %}>Newest first</option>
+            <option value="created_at" {% if sort == "created_at" %}selected{% endif %}>Oldest first</option>
+            <option value="name" {% if sort == "name" %}selected{% endif %}>Name (A–Z)</option>
+            <option value="-name" {% if sort == "-name" %}selected{% endif %}>Name (Z–A)</option>
+            <option value="price" {% if sort == "price" %}selected{% endif %}>Price (Low to High)</option>
+            <option value="-price" {% if sort == "-price" %}selected{% endif %}>Price (High to Low)</option>
+        </select>
+
+        <input type="submit" value="Filter">
+        {% if query or stock or sort %}
+            | <a href="{% url 'inventory:product_list' %}">Reset filters</a>
+        {% endif %}
+    </form>
+
+    <p>
+        <a href="{% url 'inventory:product_create' %}">Add product</a>
+    </p>
+
+    {% if query or stock or sort %}
+        <p>Showing filtered products</p>
+    {% endif %}
+
+    <table class="table">
         <thead>
             <tr>
                 <th>Name</th>
                 <th>SKU</th>
                 <th>Category</th>
                 <th>Quantity</th>
-                <th>Reorder Quantity</th>
+                <th>Reorder Level</th>
                 <th>Price</th>
-                <th>Status</th>
+                <th>Stock Status</th>
             </tr>
         </thead>
         <tbody>
@@ -24,7 +56,7 @@
                     <td>{{ product.sku }}</td>
                     <td>{{ product.category.name }}</td>
                     <td>{{ product.quantity }}</td>
-                    <td>{{ product.reorder_quantity }}</td>
+                    <td>{{ product.reorder_level }}</td>
                     <td>${{ product.price }}</td>
                     <td>
                         {% if product.is_low_stock %}

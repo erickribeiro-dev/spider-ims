@@ -11,7 +11,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ["name", "sku", "category", "quantity", "reorder_quantity", "price"]
+    list_display = ["name", "sku", "category", "quantity", "reorder_level", "price"]
     list_filter = ["category"]
     search_fields = ["name", "sku"]
     search_help_text = "Search by name or SKU"

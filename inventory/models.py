@@ -22,7 +22,7 @@ class Product(models.Model):
     name = models.CharField(max_length=128)
     sku = models.CharField(max_length=64, unique=True)
     quantity = models.PositiveIntegerField(default=0)
-    reorder_quantity = models.PositiveIntegerField(default=0)
+    reorder_level = models.PositiveIntegerField(default=0)
     price = models.DecimalField(decimal_places=2, max_digits=10, validators=[MinValueValidator(Decimal("0.00"))])
 
     created_at = models.DateTimeField(auto_now_add=True)
@@ -33,8 +33,8 @@ class Product(models.Model):
     
     @property
     def is_low_stock(self):
-        """Return True if quantity is at or below reorder_quantity."""
-        return self.quantity <= self.reorder_quantity
+        """Return True if quantity is at or below reorder_level."""
+        return self.quantity <= self.reorder_level
 
     def get_absolute_url(self):
         """Return the detail page URL for this product (used after create/update)."""

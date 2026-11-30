@@ -5,7 +5,7 @@
     {% if product %}
         Edit {{ product.name }}
     {% else %}
-        Create product
+        Add product
     {% endif %}
 {% endblock title %}
 
@@ -13,7 +13,7 @@
     {% if product %}
         <h1>Edit {{ product.name }}</h1>
     {% else %}
-        <h1>Create Product</h1>
+        <h1>Add Product</h1>
     {% endif %}
     <form method="post">
         {% csrf_token %}
