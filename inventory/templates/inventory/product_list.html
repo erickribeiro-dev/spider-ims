@@ -1,12 +1,15 @@
 {% extends "base.html" %}
 
-{% block title %}Spider IMS | Product List{% endblock title %}
+{% block title %}Spider IMS | Products{% endblock title %}
 
 {% block content %}
     <h1>Products</h1>
+    <p>Manage your inventory</p>
+    
+    <p>{{ products.count }} products</p>
 
     <form method="get">
-        <input type="search" name="q" placeholder="Search by name or SKU..." value="{{ query }}">
+        <input type="search" name="q" placeholder="Search products..." value="{{ query }}">
 
         <select name="stock">
             <option value="">All stock levels</option>
@@ -23,7 +26,7 @@
             <option value="-price" {% if sort == "-price" %}selected{% endif %}>Price (High to Low)</option>
         </select>
 
-        <input type="submit" value="Filter">
+        <button type="submit">Filter</button>
         {% if query or stock or sort %}
             | <a href="{% url 'inventory:product_list' %}">Reset filters</a>
         {% endif %}

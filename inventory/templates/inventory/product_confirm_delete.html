@@ -4,15 +4,19 @@
 
 {% block content %}
     <h1>Delete {{ product.name }}</h1>
+
     <form method="post">
         {% csrf_token %}
-        <p>You are about to delete:</p>
-        <p><strong>Product:</strong> {{ product.name }}</p>
-        <p><strong>SKU:</strong> {{ product.sku }}</p>
-        <p>Are you sure you want to continue? This action cannot be undone!</p>
-        <p>
-            <input type="submit" value="Delete"> |
-            <a href="{% url 'inventory:product_detail' product.pk %}">Cancel</a>
-        </p>
+
+        <p>You are about to delete the following product:</p>
+        <ul>
+            <li><strong>Product:</strong> {{ product.name }}</li>
+            <li><strong>SKU:</strong> {{ product.sku }}</li>
+        </ul>
+
+        <p>Are you sure you want to continue? This action cannot be undone.</p>
+
+        <button type="submit">Delete</button> |
+        <a href="{% url 'inventory:product_detail' product.pk %}">Cancel</a>
     </form>
 {% endblock content %}

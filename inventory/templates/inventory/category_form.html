@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Spider IMS | 
+    {% if category %}
+        Edit {{ category.name }}
+    {% else %}
+        Add category
+    {% endif %}
+{% endblock title %}
+
+{% block content %}
+    {% if category %}
+        <h1>Edit {{ category.name }}</h1>
+    {% else %}
+        <h1>Add Category</h1>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+
+        <button type="submit">Save</button> |
+        <a href="{% url 'inventory:category_list' %}">Cancel</a>
+    </form>
+{% endblock content %}

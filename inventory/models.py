@@ -13,6 +13,10 @@ class Category(models.Model):
         ordering = ["name"]
         verbose_name_plural = "Categories"
 
+    def get_absolute_url(self):
+        """Return the category list page URL for this category (used after create/update)."""
+        return reverse("inventory:category_list")
+
     def __str__(self):
         return self.name
 

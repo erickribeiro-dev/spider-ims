@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Spider IMS | Categories{% endblock title %}
+
+{% block content %}
+    <h1>Categories</h1>
+    <p>Manage your product categories</p>
+    
+    <p>{{ categories.count }} categories</p>
+
+    <form method="get">
+        <input type="search" name="q" placeholder="Search categories..." value="{{ query }}">
+        {% if query %}
+            | <a href="{% url 'inventory:category_list' %}">Reset filters</a>
+        {% endif %}
+    </form>
+
+    <p>
+        <a href="{% url 'inventory:category_create' %}">Add category</a>
+    </p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Products</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for category in categories %}
+                <tr>
+                    <td>{{ category.name }}</td>
+                    <td>{{ category.description }}</td>
+                    <td>{{ category.products.count }}</td>
+                    <td>
+                        <a href="{% url 'inventory:category_update' category.pk %}">Edit</a> |
+                        <a href="{% url 'inventory:category_delete' category.pk %}">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No categories available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {% if is_paginated %}
+        <nav>
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% endblock content %}

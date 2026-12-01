@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Spider IMS | Delete {{ category.name }}{% endblock title %}
+
+{% block content %}
+    <h1>Delete {{ category.name }}</h1>
+
+    {% if products %}
+        <p>This category cannot be deleted because the following products are assigned to it:</p>
+
+        <ul>
+            {% for product in products %}
+                <li><a href="{% url 'inventory:product_detail' product.pk %}">{{ product.name }}</a> (SKU: {{ product.sku }})</li>
+            {% endfor %}
+        </ul>
+
+        <p>
+            Please reassign those products to another category first,
+            or <a href="{% url 'inventory:category_list' %}">return to categories</a>.
+        </p>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+
+            <p>You are about to delete the following category:</p>
+            <ul>
+                <li><strong>Category:</strong> {{ category.name }}</li>
+            </ul>
+
+            <p>Are you sure you want to continue? This action cannot be undone.</p>
+
+            <button type="submit">Delete</button> |
+            <a href="{% url 'inventory:category_list' %}">Cancel</a>
+        </form>
+    {% endif %}
+{% endblock content %}

@@ -17,10 +17,10 @@
     {% endif %}
     <form method="post">
         {% csrf_token %}
+
         {{ form.as_p }}
-        <p>
-            <input type="submit" value="Save"> |
-            <a href="{% url 'inventory:product_list' %}">Cancel</a>
-        </p>
+        
+        <button type="submit">Save</button> |
+        <a href="{% url 'inventory:product_list' %}">Cancel</a>
     </form>
 {% endblock content %}
