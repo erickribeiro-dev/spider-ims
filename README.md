@@ -4,7 +4,7 @@ Inventory Management System built with Django for managing items, stock quantiti
 
 ## Tech Stack
 
-- **Backend:** Python 3.15.2, Django 6.1.3
+- **Backend:** Python 3.15.2, Django 6.1.4
 - **Frontend:** Django Templates, Bootstrap 5.3.9, htmx 4.0.2
 - **Database:** SQLite (Development), PostgreSQL (Planned)
 

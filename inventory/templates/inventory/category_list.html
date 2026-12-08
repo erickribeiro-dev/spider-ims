@@ -6,10 +6,13 @@
     <h1>Categories</h1>
     <p>Manage your product categories</p>
     
-    <p>{{ categories.count }} categories</p>
+    <p>Showing {{ categories|length }} out of {{ page_obj.paginator.count }} categories</p>
 
     <form method="get">
         <input type="search" name="q" placeholder="Search categories..." value="{{ query }}">
+
+        <button type="submit">Filter</button>
+
         {% if query %}
             | <a href="{% url 'inventory:category_list' %}">Reset filters</a>
         {% endif %}
@@ -50,13 +53,13 @@
     {% if is_paginated %}
         <nav>
             {% if page_obj.has_previous %}
-                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}">Previous</a>
             {% endif %}
 
             <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
 
             {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+                <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}">Next</a>
             {% endif %}
         </nav>
     {% endif %}

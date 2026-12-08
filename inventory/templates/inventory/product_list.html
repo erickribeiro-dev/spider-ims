@@ -6,7 +6,7 @@
     <h1>Products</h1>
     <p>Manage your inventory</p>
     
-    <p>{{ products.count }} products</p>
+    <p>Showing {{ products|length }} out of {{ page_obj.paginator.count }} products</p>
 
     <form method="get">
         <input type="search" name="q" placeholder="Search products..." value="{{ query }}">
@@ -27,6 +27,7 @@
         </select>
 
         <button type="submit">Filter</button>
+        
         {% if query or stock or sort %}
             | <a href="{% url 'inventory:product_list' %}">Reset filters</a>
         {% endif %}
@@ -80,13 +81,13 @@
     {% if is_paginated %}
         <nav>
             {% if page_obj.has_previous %}
-                <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if stock %}&stock={{ stock|urlencode }}{% endif %}{% if sort %}&sort={{ sort|urlencode }}{% endif %}">Previous</a>
             {% endif %}
 
             <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
 
             {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}">Next</a>
+                <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if stock %}&stock={{ stock|urlencode }}{% endif %}{% if sort %}&sort={{ sort|urlencode }}{% endif %}">Next</a>
             {% endif %}
         </nav>
     {% endif %}
